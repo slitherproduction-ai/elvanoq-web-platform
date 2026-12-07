@@ -58,13 +58,13 @@
     metrics.hidden=!!data.must_change_password;
     if(data.must_change_password)return;
     metrics.replaceChildren();
-    const devices=data.devices||[],enabled=devices.filter(d=>d.active).length,expired=devices.filter(d=>['expired','suspended','blocked'].includes(d.license?.status)).length;
-    for(const [value,label,note]of [[devices.length,'Dispositivos','No seu escopo de gerenciamento'],[enabled,'Habilitados','Estado administrativo ativo'],[devices.length-enabled,'Desativados','Acesso desativado no painel'],[expired,'Atenção à licença','Expirada, suspensa ou bloqueada']]){
+    const devices=data.devices||[],total=data.metrics?.total??devices.length,enabled=data.metrics?.enabled??devices.filter(d=>d.active).length,expired=data.metrics?.expired??devices.filter(d=>['expired','suspended','blocked'].includes(d.license?.status)).length;
+    for(const [value,label,note]of [[total,'Dispositivos','No seu escopo de gerenciamento'],[enabled,'Habilitados','Estado administrativo ativo'],[total-enabled,'Desativados','Acesso desativado no painel'],[expired,'Atenção à licença','Expirada, suspensa ou bloqueada']]){
       const tile=make('article','','metric-card');tile.append(make('small',label),make('strong',String(value)),make('span',note));metrics.append(tile);
     }
     const platforms=$('devicePlatformFilter');
     if(platforms){
-      const current=platforms.value,values=[...new Set(devices.map(d=>window.ELVANOQ_DEVICE_FILTERS.platform(d)))].sort();
+      const current=platforms.value,values=data.platforms||[...new Set(devices.map(d=>window.ELVANOQ_DEVICE_FILTERS.platform(d)))].sort();
       platforms.replaceChildren();
       for(const value of ['',...values]){
         const names=window.ELVANOQ_DEVICE_FILTERS.labels;

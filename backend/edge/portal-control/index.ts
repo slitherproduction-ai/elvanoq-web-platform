@@ -1,3 +1,4 @@
+import {panelOverviewPage} from './panel-overview.ts';
 import {saveVisualPlaylist,matchesAndroidPlaylistKey,UNCLAIMED_PLAYLIST_KEY} from './visual-playlist.ts';
 import {playlistConnection} from './playlist-connection.ts';
 import {partnerPlan,staffDeviceAction} from './partner-management.ts';
@@ -212,7 +213,7 @@ Deno.serve(async(req:Request)=>{
   const user=await userResponse.json();const roles=await db('portal_staff?user_id=eq.'+user.id+'&select=role,active,display_name,must_change_password');
   const role=roles[0];if(!role?.active)throw new ApiError(403,'Acesso exclusivo para revendedores autorizados e administrador.');
   const admin=role.role==='admin';
-  if(role.must_change_password&&!['overview','account-update'].includes(action))throw new ApiError(403,'Troque a senha inicial em Minha conta antes de gerenciar o painel.');
+  if(role.must_change_password&&!['overview','overview-page','account-update'].includes(action))throw new ApiError(403,'Troque a senha inicial em Minha conta antes de gerenciar o painel.');
   if(['staff-device-renew','staff-device-delete','staff-playlist-save'].includes(action))return reply(await staffDeviceAction(b,{db,ApiError,text,http,userId:user.id}));
   if(action==='partner-plan-save'){if(!admin)throw new ApiError(403,'Somente o administrador configura os planos.');const plan=partnerPlan(b,{ApiError,text});const partner=text(b.partner_id,36);if(!/^[a-f0-9-]{36}$/i.test(partner))throw new ApiError(400,'Parceiro inválido.');await db('rpc/portal_partner_plan_save','POST',{p_actor:user.id,p_partner:partner,...plan});return reply({message:'Plano e limite do parceiro atualizados.'});}
   async function adminDeviceMac(payload:any){if(!payload.id)return macOf(payload.mac);const id=text(payload.id,36);if(!/^[0-9a-f-]{36}$/i.test(id))throw new ApiError(400,'Dispositivo inválido.');const rows=await db('portal_managed_devices?id=eq.'+id+'&select=mac');if(!rows[0])throw new ApiError(404,'Dispositivo não encontrado.');return rows[0].mac;}
@@ -268,6 +269,7 @@ Deno.serve(async(req:Request)=>{
    await db('rpc/portal_device_archive','POST',{p_id:id,p_actor:user.id,p_remove:action==='device-remove'});
    return reply({message:action==='device-remove'?'Dispositivo excluído definitivamente. Cadastro, chave, lista, licença, pagamentos e histórico apagados.':'Dispositivo restaurado.'});
   }
+  if(action==='overview-page')return reply(await panelOverviewPage(b,{db,base,service,user,apk,ApiError}));
   if(action==='overview'){
    if(role.must_change_password)return reply({role:role.role,email:user.email,name:role.display_name,must_change_password:true,devices:[],playlists:[],staff:[]});
    const devices=await db('portal_managed_devices?select=id,mac,display_name,reseller_id,created_by,active,expires_at,created_at,archived_at,server_code,first_code_login_at,last_seen_at,platform,app_version'+(admin?'':'&reseller_id=eq.'+user.id)+(b.include_removed===true?'':'&archived_at=is.null')+'&order=created_at.desc');

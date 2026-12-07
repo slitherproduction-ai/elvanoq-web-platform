@@ -1,7 +1,7 @@
 # ELVANOQ Play — Portal Web
 
-Código do portal https://elvanoqplay.app, exportado da versão 102 do Sites.
-Commit de origem: `431e42d02a507399f443e2919777c35ee53ab241`.
+Código do portal https://elvanoqplay.app, exportado da versão 109 do Sites.
+Commit de origem: `6a26a5827125bfee49bf13ed534a6573daab32dd`.
 
 ## Executar localmente
 
