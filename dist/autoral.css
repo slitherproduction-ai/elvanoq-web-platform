@@ -317,3 +317,104 @@ html body .download-hero-code,html body .downloader-number{color:var(--ink)!impo
 html body:not([data-view=panel]) .model-table :is(thead,tbody tr,tbody tr:nth-child(even)){background:none!important}
 html body:not([data-view=panel]) .model-table thead{color:var(--faint)}
 body[data-view=login] .panel-top{display:none!important}
+
+/* Refinamento editorial: ritmo, leitura e interação — auditoria 08/12/2026. */
+:root{--line:rgba(238,242,248,.16);--faint:#a0aabb;--gutter:clamp(20px,4vw,56px)}
+html{scroll-padding-top:120px}
+html body .site-header{height:auto;padding-block:12px;column-gap:20px;row-gap:12px}
+html body .site-header .brand{flex-shrink:0;min-height:44px}
+html body .site-header :is(.portal-menu,.site-search,.header-cta){min-height:44px}
+html body .site-header .site-search{width:44px;height:44px}
+html body .site-header .portal-language select{min-height:44px;padding-right:30px}
+html body .site-header .portal-language>span{display:none}
+html body .site-header nav{column-gap:18px}
+html body :is(input,textarea)::placeholder{color:#939faf;opacity:1}
+html body:not([data-view=panel]) main :is(p,li){line-height:1.75}
+html body:not([data-view=panel]) :is(.legal-main,.playlist-help,.platform-copy,.tutorial-layout,.download-card) :is(p,li){font-size:16px}
+html body:not([data-view=panel]) :is(.form-card,.account-panel) label:not(.check-label){font-size:14px;line-height:1.5;margin-top:20px}
+html body:not([data-view=panel]) .form-card .check-label{font-size:14px}
+html body:not([data-view=panel]) :is(.section-heading,.playlist-heading,.compat-clean-heading){margin-bottom:36px}
+html body:not([data-view=panel]) :is(.form-card,.download-card,.platform-option){padding-top:28px;padding-bottom:28px}
+html body:not([data-view=panel]) .compat-next{padding:28px 0;gap:24px;margin-top:36px}
+html body .compatibility-clean>.compat-next+.supported-platforms{margin-top:32px}
+html body .compat-clean-notes p{font-size:14px;color:var(--faint)}
+html body .platform-guide summary{min-height:48px}
+html body .platform-guide-body{padding-bottom:8px}
+html body .model-table th span,html body .model-table td:before{color:var(--faint)}
+html body .model-count{color:var(--muted)}
+html body .model-table details{font-size:14px}
+html body .model-table summary{min-height:44px;display:list-item;padding-block:10px}
+html body .model-help{padding-top:24px;border-top:1px solid var(--line)!important}
+html body .model-help h2{margin-bottom:14px}
+html body .model-filters button{min-height:44px}
+html body .model-table-wrap{overflow-x:auto}
+body[data-view=login] .password-wrap input{padding-right:92px!important}
+body[data-view=login] #togglePassword{height:100%;min-height:48px;min-width:84px;font-size:14px;color:var(--accent)}
+html body .portal-footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+html body .portal-footer nav a{display:inline-flex;align-items:center;min-height:44px}
+html body .quick-dialog{max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);overflow:auto}
+html body :is(.field-note,.message,.legal-main a,.device-meta-grid){overflow-wrap:anywhere}
+html body :is(button,.primary){white-space:normal}
+body[data-page=inicio] .ah-hero h1{max-width:16ch;font-weight:600}
+body[data-page=inicio] .ah-code{border-left:2px solid var(--accent);padding-left:20px}
+body[data-page=inicio] .ah-code-row input::placeholder{color:#939faf}
+body[data-page=inicio] .ah-tv{margin-right:0;padding-right:var(--gutter)}
+body[data-page=inicio] .ah-tv figcaption{font-size:14px;line-height:1.6}
+body[data-page=inicio] .ah-head{border-left:2px solid var(--accent);padding-left:20px}
+body[data-page=inicio] .ah-table tbody tr:hover{background:#0c1018}
+body[data-page=inicio] .ah-table tbody td:last-child{white-space:normal}
+body[data-page=inicio] .ah-table a{display:inline-flex;align-items:center;min-height:44px}
+body[data-page=inicio] .ah-table thead th{font-size:14px}
+body.admin-layout[data-view=panel] :is(.device-summary-identity>span,.device-summary-glance,.device-meta-grid>*,.metric-card span){font-size:14px;line-height:1.6;letter-spacing:0}
+body.admin-layout[data-view=panel] .device-summary-identity strong{font-size:16px;line-height:1.4}
+body.admin-layout[data-view=panel] .account-panel :is(button,.primary){min-height:44px;font-size:14px}
+body.admin-layout[data-view=panel] .admin-sidebar a{min-height:44px;line-height:1.5}
+body.admin-layout[data-view=panel] .management-filters :is(input,select){min-height:44px;font-size:16px}
+body.admin-layout[data-view=panel] :is(.dashboard-head,.device-summary-actions){flex-wrap:wrap;gap:12px}
+body.admin-layout[data-view=panel] .device-summary{row-gap:16px}
+@media(min-width:1101px) and (max-width:1390px){
+ html body .site-header{column-gap:16px}
+ html body .site-header nav{order:5!important;flex-basis:100%;justify-content:center;flex-wrap:wrap!important;border-top:1px solid var(--line);padding-top:8px}
+ html body .site-header .header-cta{margin-left:auto}
+}
+@media(max-width:1100px){
+ html body .site-header[data-portal-menu] nav:not([hidden]){order:5;padding-block:12px;max-height:60vh;overflow:auto}
+ html body .site-header[data-portal-menu] nav a{min-height:48px;padding:12px}
+ html body .site-header nav a[aria-current=page]{background:#141e2d;border-radius:6px;color:var(--accent)}
+ body.admin-layout[data-view=panel] .admin-sidebar{gap:8px}
+ body.admin-layout[data-view=panel] .admin-sidebar a{font-size:14px;padding:10px 12px}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:24px}
+ html body .site-header{position:relative;padding:12px 20px;gap:10px 12px}
+ html body .site-header .brand-image{height:24px}
+ html body .site-header .portal-language{order:3;margin-left:auto}
+ html body .site-header .portal-language select{min-height:44px}
+ html body .model-page{padding-inline:20px}
+ html body .model-table-wrap{overflow:visible}
+ html body .model-table tr{border:0;border-top:1px solid var(--line-strong);border-radius:0;padding:16px 0;margin-bottom:24px}
+ html body .model-table :is(th,td){padding-inline:0}
+ html body .model-table td{grid-template-columns:minmax(90px,.7fr) minmax(0,1.3fr)}
+ html body .model-table th[scope=row]{padding-bottom:16px}
+ html body .model-table td:last-child{padding-bottom:16px}
+ body[data-page=inicio] .ah-tv{padding-right:0}
+ body[data-page=inicio] .ah-code{padding-left:14px}
+ body[data-page=inicio] .ah-code-row input{font-size:18px!important;letter-spacing:0}
+ body[data-page=inicio] .ah-code-hint{min-height:3.2em}
+ html body .compat-next .primary{align-self:stretch;text-align:center}
+ body.admin-layout[data-view=panel] .panel-workspace>.account-panel{padding:20px 16px}
+ body.admin-layout[data-view=panel] .device-summary-glance{gap:6px 12px}
+ html body .back-top{bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ html body .site-header{padding-inline:16px;column-gap:8px}
+ html body .site-header .brand-image{height:21px}
+ html body .site-header .portal-menu{padding-inline:10px}
+ body.admin-layout[data-view=panel] .management-metrics{grid-template-columns:1fr}
+}
+@media(hover:none){html body :is(.legal-nav a,.portal-platform-jump a,.platform-actions a){min-height:48px}}
+@media(prefers-contrast:more){:root{--line:#566273;--line-strong:#8491a4;--muted:#e0e6ef;--faint:#c3cdda}}
+/* A coluna do herói deve encolher com o formulário, sem recortar o texto. */
+body[data-page=inicio] .ah-hero>*{min-width:0}
+body[data-page=inicio] .ah-code-row input{width:100%;max-width:100%}
+@media(max-width:980px){body[data-page=inicio] .ah-hero{grid-template-columns:minmax(0,1fr)}}
