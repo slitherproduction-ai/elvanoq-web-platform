@@ -1,0 +1,319 @@
+/* ==========================================================================
+   ELVANOQ Play — Portal, direção autoral (dezembro de 2026)
+   Mesmas regras do redesign autoral dos apps (28/11/2026):
+   fundo #080B11 · texto #EEF2F8 · secundário #B8C1CE · apagado #8C97A8
+   linhas rgba(238,242,248,.10) · link/ativo #7FB2FF · ok #5EE0A8
+   ao vivo #FF5A5F · aviso #E8B44C · só Inter.
+   Linhas finas no lugar de cartões. Sem brilho, sem degradê, sem maiúsculas
+   espaçadas. Última folha de todas as páginas: só aparência, nenhuma regra
+   muda estrutura, IDs ou comportamento dos scripts.
+   ========================================================================== */
+
+:root{
+  color-scheme:dark;
+  --bg:#080b11;--rail:#0c1018;--panel:#080b11;--surface:#0c1018;--surface-raised:#141a24;
+  --ink:#eef2f8;--muted:#b8c1ce;--faint:#8c97a8;
+  --line:rgba(238,242,248,.10);--line-strong:rgba(238,242,248,.22);
+  --accent:#7fb2ff;--lime:#7fb2ff;--ok:#5ee0a8;--live:#ff5a5f;--warn:#e8b44c;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --r:8px;--wrap:1240px;--gutter:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* --- Base ------------------------------------------------------------------ */
+html{background:var(--bg)}
+html body{
+  background:var(--bg)!important;color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.6;
+  font-feature-settings:'cv11','ss03';
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+.grain{display:none!important}
+::selection{background:#7fb2ff;color:#080b11}
+h1,h2,h3{color:var(--ink);font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+h1 i,h2 i,h2 span{font-style:normal;color:inherit;background:none;-webkit-text-fill-color:currentColor}
+p{text-wrap:pretty}
+a{color:var(--ink);text-decoration-color:rgba(127,178,255,.5);text-underline-offset:.22em;transition:color .15s,text-decoration-color .15s}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+:is(a,button,summary,select,input,textarea):focus-visible{outline:2px solid #7fb2ff!important;outline-offset:3px!important;box-shadow:none!important}
+input[type=checkbox],input[type=radio]{accent-color:#7fb2ff}
+
+/* Rótulos em maiúsculas espaçadas e enfeites de seção saem (regra autoral). */
+:is(.section-index,.eyebrow,.hero-foot,.orbit-label,.visual-caption,.small-line,.live-dot,.product-chrome){display:none!important}
+body:not([data-view=panel]) :is(.connected-tag){display:none!important}
+
+/* --- Cabeçalho ------------------------------------------------------------- */
+html body .site-header{
+  position:sticky;top:0;z-index:40;max-width:none;margin:0;
+  display:flex;align-items:center;gap:28px;min-height:68px;
+  padding:0 var(--gutter);
+  background:rgba(8,11,17,.94)!important;-webkit-backdrop-filter:none;backdrop-filter:none;
+  border-bottom:1px solid var(--line)!important;box-shadow:none!important;
+}
+html body .site-header .brand-image{height:26px;width:auto}
+html body .site-header nav{gap:24px}
+html body .site-header nav a{
+  font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);padding:6px 0;text-decoration:none;border-radius:0;background:none
+}
+html body .site-header nav a:hover{color:var(--ink)}
+html body .site-header nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+html body .site-header nav a:after,html body .site-header nav a[aria-current=page]:after{display:none!important}
+html body .site-header .header-cta{
+  margin-left:auto;font-size:14px;font-weight:500;color:var(--ink);background:none!important;
+  border:1px solid var(--line-strong)!important;border-radius:var(--r)!important;padding:8px 14px;min-height:38px;box-shadow:none!important
+}
+html body .site-header .header-cta:hover{border-color:var(--ink)!important;color:var(--ink)}
+html body .site-header .portal-menu{border-radius:var(--r);border:1px solid var(--line-strong);background:none;color:var(--ink);font-size:14px}
+html body .site-search{border-radius:var(--r);background:none;border:1px solid var(--line-strong);color:var(--muted);box-shadow:none}
+html body .site-search:hover{color:var(--ink);border-color:var(--ink)}
+html body .portal-language{color:var(--muted)}
+html body .portal-language>span{letter-spacing:0;font-size:13px}
+html body .portal-language select{background-color:transparent;border:1px solid var(--line-strong);border-radius:var(--r);color:var(--ink);min-height:38px;font-size:14px}
+html body .portal-language option{background:#0c1018}
+
+/* --- Botões e campos ------------------------------------------------------- */
+html body .primary,
+html body button.primary{
+  background:var(--ink)!important;color:#080b11!important;border:1px solid var(--ink)!important;
+  border-radius:var(--r)!important;box-shadow:none!important;transform:none!important;
+  font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:0;min-height:48px;padding:12px 20px;
+  text-decoration:none;transition:background-color .15s,box-shadow .15s
+}
+html body .primary:hover{background:#fff!important;border-color:#fff!important}
+html body .primary:focus-visible{box-shadow:0 0 0 2px #080b11,0 0 0 4px #7fb2ff!important;outline:none!important}
+html body .primary:disabled{background:#3a414d!important;border-color:#3a414d!important;color:#b8c1ce!important}
+html body .text-link{color:var(--ink);font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:rgba(238,242,248,.35)}
+html body .text-link:hover{color:var(--accent)}
+html body .text-link [aria-hidden=true]{display:none}
+html body:not([data-view=panel]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
+  background:#0c1018!important;border:1px solid var(--line-strong)!important;border-radius:var(--r)!important;
+  color:var(--ink);font-family:var(--font);font-size:16px;min-height:48px;padding:11px 14px;box-shadow:none!important
+}
+html body :is(input,select,textarea):focus{border-color:#7fb2ff!important;outline:none}
+input::placeholder,textarea::placeholder{color:#6c7585}
+html body label{color:var(--muted);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+html body .field-note{color:var(--faint);font-size:14px;line-height:1.6}
+
+/* --- Cartões viram blocos com linha fina ------------------------------------ */
+html body:not([data-view=panel]) :is(.form-card,.download-card,.downloader-address,.platform-card,.platform-option,.playlist-workspace,.security-highlights>div,.security-content>section,.legal-card,.tutorial-platforms,.platform-finder,.compat-next,.compatibility-help,.compatibility-home,.security-home,.portal-step,.playlist-help,.downloader-steps li,.account-panel,.review-notice,.portal-tip){
+  background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+html body:not([data-view=panel]) :is(.compatibility-home,.security-home,.platform-option,.form-card):before,
+html body:not([data-view=panel]) :is(.compatibility-home,.security-home):after{display:none!important}
+html body .message{background:none;border:0;border-left:2px solid var(--line-strong);border-radius:0;color:var(--muted);font-size:15px;padding:4px 0 4px 14px}
+html body .message.success{border-left-color:var(--ok);color:var(--ink)}
+html body .message.error{border-left-color:var(--live)}
+
+/* Títulos das páginas internas: mesma escala, sem exagero. */
+html body:not([data-view=panel]) :is(.page-title,.playlist-heading h1,.compatibility-intro h1,.security-intro h1,.legal-main h1,.compat-clean-heading h1,main>section:first-child h1){
+  font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:600;max-width:20ch
+}
+html body:not([data-view=panel]) main :is(h2){font-size:clamp(22px,2.2vw,28px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+html body:not([data-view=panel]) main p{color:var(--muted)}
+html body:not([data-view=panel]) main :is(.portal-platform-jump a,.legal-nav a){
+  background:none;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;padding:4px 0;margin-right:18px;color:var(--ink);font-size:15px
+}
+html body .platform-strip .platform-brand-link{filter:grayscale(1) brightness(1.5);opacity:.7}
+
+/* --- Página inicial --------------------------------------------------------- */
+body[data-page=inicio] main{max-width:none;padding:0}
+body[data-page=inicio] main>section{
+  max-width:var(--wrap);margin:0 auto;padding:clamp(56px,8vw,104px) var(--gutter);border-top:1px solid var(--line)
+}
+body[data-page=inicio] main>section.ah-hero{border-top:0}
+.ah-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Herói: o campo do código é a peça principal; a TV fica à direita. */
+body[data-page=inicio] .ah-hero{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center;
+  max-width:none;margin:0;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px) max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));
+  overflow:hidden
+}
+body[data-page=inicio] .ah-hero h1{
+  margin:0 0 22px;font-size:clamp(36px,4.3vw,58px);line-height:1.06;letter-spacing:-.035em;font-weight:600;max-width:15ch
+}
+body[data-page=inicio] .ah-lead{margin:0 0 36px;font-size:18px;line-height:1.6;color:var(--muted);max-width:46ch}
+body[data-page=inicio] .ah-code{max-width:560px}
+body[data-page=inicio] .ah-code label{display:block;margin-bottom:8px;color:var(--ink);font-size:15px;font-weight:600}
+body[data-page=inicio] .ah-code-row{display:flex;gap:10px}
+body[data-page=inicio] .ah-code-row input{
+  flex:1;min-width:0;height:60px;min-height:60px!important;padding:0 18px!important;
+  font-size:22px!important;font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-transform:uppercase;
+  background:#0c1018!important;border:1px solid rgba(238,242,248,.30)!important
+}
+body[data-page=inicio] .ah-code-row input::placeholder{color:#4e5766;letter-spacing:.04em}
+body[data-page=inicio] .ah-code-row .primary{min-height:60px;padding:0 22px;white-space:nowrap}
+body[data-page=inicio] .ah-code-hint{margin:12px 0 0;font-size:14px;color:var(--faint);min-height:1.6em}
+body[data-page=inicio] .ah-code-hint.is-ok{color:var(--ok)}
+body[data-page=inicio] .ah-code-hint.is-error{color:#ff8a8d}
+body[data-page=inicio] .ah-alt{margin:28px 0 0;font-size:15px;color:var(--faint);max-width:52ch}
+body[data-page=inicio] .ah-alt a{color:var(--muted)}
+
+/* A TV: a tela real do app num aparelho de bordas finas, sangrando à direita. */
+body[data-page=inicio] .ah-tv{margin:0;margin-right:-8vw;min-width:0}
+body[data-page=inicio] .ah-tv-screen{
+  padding:10px;background:#020305;border:1px solid rgba(238,242,248,.16);border-radius:12px;
+  box-shadow:0 1px 0 rgba(238,242,248,.06) inset
+}
+body[data-page=inicio] .ah-tv-screen img{display:block;width:100%;height:auto;border-radius:3px}
+body[data-page=inicio] .ah-tv figcaption{margin-top:14px;font-size:13px;color:var(--faint)}
+
+/* Cabeçalho de seção: título à esquerda, explicação curta ao lado. */
+body[data-page=inicio] .ah-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:baseline;margin-bottom:40px}
+body[data-page=inicio] .ah-head h2,body[data-page=inicio] main h2{margin:0;font-size:clamp(26px,2.6vw,34px);line-height:1.15;letter-spacing:-.025em;font-weight:600}
+body[data-page=inicio] .ah-head p{margin:0;font-size:17px;color:var(--muted);max-width:52ch}
+
+/* Onde funciona: tabela de verdade, com a situação de cada aparelho. */
+body[data-page=inicio] .ah-table{width:100%;border-collapse:collapse;font-size:15px}
+body[data-page=inicio] .ah-table thead th{padding:0 16px 12px 0;text-align:left;font-size:13px;font-weight:500;color:var(--faint);border-bottom:1px solid var(--line-strong)}
+body[data-page=inicio] .ah-table tbody :is(th,td){padding:20px 16px 20px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:var(--muted);font-weight:400}
+body[data-page=inicio] .ah-table tbody th{color:var(--ink);font-weight:600;font-size:16px;width:30%}
+body[data-page=inicio] .ah-table tbody th small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--faint)}
+body[data-page=inicio] .ah-table tbody td:last-child{text-align:right;white-space:nowrap;padding-right:0}
+body[data-page=inicio] .ah-state{display:block;position:relative;padding-left:16px;color:var(--ink)}
+body[data-page=inicio] .ah-state+.ah-state{margin-top:6px;color:var(--muted)}
+body[data-page=inicio] .ah-state:before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%}
+body[data-page=inicio] .ah-state.ok:before{background:var(--ok)}
+body[data-page=inicio] .ah-state.wait:before{background:var(--warn)}
+body[data-page=inicio] .ah-note{margin:24px 0 0;font-size:15px;color:var(--faint)}
+
+/* Como funciona: sequência real, sobre uma linha. */
+body[data-page=inicio] .ah-steps h2{margin-bottom:40px}
+body[data-page=inicio] .ah-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);counter-reset:step}
+body[data-page=inicio] .ah-steps li{counter-increment:step;position:relative;padding-top:56px;border-top:1px solid var(--line-strong)}
+body[data-page=inicio] .ah-steps li:before{
+  content:counter(step);position:absolute;top:14px;left:0;font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums
+}
+body[data-page=inicio] .ah-steps li:after{content:'';position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+body[data-page=inicio] .ah-steps h3{margin:0 0 10px;font-size:20px;letter-spacing:-.015em}
+body[data-page=inicio] .ah-steps p{margin:0 0 14px;font-size:16px;color:var(--muted);max-width:34ch}
+body[data-page=inicio] .ah-steps a{font-size:15px;font-weight:500}
+
+/* O que vem / o que não vem; revenda / dados: duas colunas com linha. */
+body[data-page=inicio] :is(.ah-facts,.ah-more){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
+body[data-page=inicio] .ah-facts h2,body[data-page=inicio] .ah-more h2{font-size:22px;margin-bottom:18px}
+body[data-page=inicio] .ah-facts ul{list-style:none;margin:0;padding:0}
+body[data-page=inicio] .ah-facts li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+body[data-page=inicio] .ah-facts li:last-child{border-bottom:1px solid var(--line)}
+body[data-page=inicio] .ah-more p{margin:0 0 16px;font-size:16px;color:var(--muted);max-width:44ch}
+body[data-page=inicio] .ah-more a{font-size:15px;font-weight:500}
+
+/* Perguntas. */
+body[data-page=inicio] .ah-faq .ah-head p a{color:var(--ink)}
+html body .faq-list details{border:0;border-top:1px solid var(--line);background:none;border-radius:0}
+html body .faq-list details:last-child{border-bottom:1px solid var(--line)}
+html body .faq-list summary{padding:20px 40px 20px 0;font-size:17px;font-weight:500;color:var(--ink);list-style:none;position:relative;cursor:pointer}
+html body .faq-list summary::-webkit-details-marker{display:none}
+html body .faq-list summary:after{
+  content:''!important;position:absolute;right:4px;top:50%;width:12px;height:12px;margin-top:-6px;border:0!important;border-radius:0!important;
+  background:linear-gradient(var(--muted),var(--muted)) center/12px 1.5px no-repeat,linear-gradient(var(--muted),var(--muted)) center/1.5px 12px no-repeat!important;
+  transition:transform .2s var(--ease)
+}
+html body .faq-list details[open] summary:after{transform:rotate(45deg)}
+html body .faq-list p{margin:0 0 22px;font-size:16px;color:var(--muted);max-width:64ch}
+
+/* --- Rodapé ------------------------------------------------------------------ */
+html body .portal-footer{border-top:1px solid var(--line);background:none;padding-top:56px}
+html body .portal-footer .footer-brand img{height:24px;width:auto}
+html body .portal-footer .footer-brand p{color:var(--ink);font-size:15px}
+html body .portal-footer .footer-brand small{color:var(--faint);font-size:14px}
+html body .portal-footer nav strong{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+html body .portal-footer nav a{font-size:15px;color:var(--muted)}
+html body .portal-footer a:hover{color:var(--ink)}
+html body .portal-footer .footer-bottom{border-top:1px solid var(--line);font-size:14px;color:var(--faint)}
+html body .portal-footer .footer-bottom :is(span,a){font-size:14px;letter-spacing:0}
+html body .back-top{border-radius:var(--r);background:#0c1018;border:1px solid var(--line-strong);color:var(--ink);box-shadow:none}
+
+/* Busca rápida. */
+html body .quick-dialog{background:#0c1018;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+html body .quick-dialog::backdrop{background:rgba(4,6,10,.7);-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .quick-links a{border-radius:var(--r);color:var(--muted)}
+html body .quick-links a:hover,html body .quick-links a:focus-visible{background:rgba(238,242,248,.06);color:var(--ink)}
+html body .quick-links a span{color:var(--faint)}
+
+/* --- Painéis (administrador e parceiro): mesmas cores, sem brilho ------------ */
+body.admin-layout[data-view=panel] .panel-workspace>.account-panel{
+  background:linear-gradient(90deg,#0b0f17 0,#0b0f17 236px,var(--bg) 236px)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important
+}
+body.admin-layout[data-view=panel] .admin-sidebar a{color:var(--muted);border-radius:var(--r);font-size:14px}
+body.admin-layout[data-view=panel] .admin-sidebar a:hover{background:rgba(238,242,248,.05);color:var(--ink)}
+body.admin-layout[data-view=panel] .admin-sidebar a[aria-current=page]{background:rgba(238,242,248,.08);color:var(--ink);box-shadow:inset 2px 0 0 #7fb2ff;border-color:transparent}
+body.admin-layout[data-view=panel] .admin-sidebar a[aria-current=page]:before{color:#7fb2ff}
+body.admin-layout[data-view=panel] .admin-sidebar .eyebrow{display:block!important;text-transform:none;letter-spacing:0;font-size:13px;color:var(--faint)}
+body.admin-layout[data-view=panel] #roleLabel{color:#7fb2ff;text-transform:none;letter-spacing:0;font-size:13px}
+body.admin-layout[data-view=panel] :is(.metric-card,.device-disclosure,.management-filters,.management-block,.panel-bulk){
+  background:none!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important
+}
+body.admin-layout[data-view=panel] .metric-card:before{display:none}
+body.admin-layout[data-view=panel] .metric-card strong{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+body.admin-layout[data-view=panel] .device-disclosure[open]{border-color:var(--line-strong)!important}
+body.admin-layout[data-view=panel] .account-panel :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#0c1018;border:1px solid var(--line-strong);border-radius:var(--r);color:var(--ink)}
+body.admin-layout[data-view=panel] .account-panel button:not(.primary):not(.danger-button){background:none;border:1px solid var(--line-strong);color:var(--ink);border-radius:var(--r)}
+body.admin-layout[data-view=panel] .account-panel button:not(.primary):not(.danger-button):hover{border-color:var(--ink)}
+body.admin-layout[data-view=panel] .account-panel :is(button,.primary){border-radius:var(--r)}
+body.admin-layout[data-view=panel] .site-header .site-search{border-radius:var(--r);background:none;border:1px solid var(--line-strong)}
+body.admin-layout[data-view=panel] .account-panel .panel-section-toggle{background:none!important;border:1px solid var(--line-strong)!important;border-radius:var(--r)!important}
+@media (max-width:1100px){body.admin-layout[data-view=panel] .panel-workspace>.account-panel{background:var(--bg)!important}}
+
+/* Login de administrador / parceiro: formulário simples, sem moldura brilhante. */
+body[data-view=login] .account-panel{max-width:420px;padding:36px 0 0!important;border-top:1px solid var(--line)!important}
+body[data-view=login] .account-panel:before{display:none!important}
+
+/* --- Celular e tablet --------------------------------------------------------- */
+@media (max-width:980px){
+  html body .site-header{gap:16px}
+  html body .site-header nav a{font-size:15px;padding:10px 0}
+  html body .site-header nav a[aria-current=page]{box-shadow:none;color:var(--ink);font-weight:600}
+  body[data-page=inicio] .ah-hero{grid-template-columns:1fr;padding:48px var(--gutter) 64px}
+  body[data-page=inicio] .ah-tv{margin-right:0}
+  body[data-page=inicio] .ah-head{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:720px){
+  body[data-page=inicio] .ah-hero h1{font-size:34px}
+  body[data-page=inicio] .ah-lead{font-size:16px;margin-bottom:28px}
+  body[data-page=inicio] .ah-code-row{flex-direction:column}
+  body[data-page=inicio] .ah-code-row .primary{width:100%}
+  body[data-page=inicio] .ah-code-row input{font-size:20px!important}
+  body[data-page=inicio] .ah-steps ol,body[data-page=inicio] :is(.ah-facts,.ah-more){grid-template-columns:1fr}
+  body[data-page=inicio] .ah-steps li{padding-top:48px}
+  /* Tabela vira lista: cada aparelho em um bloco com linha. */
+  body[data-page=inicio] .ah-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  body[data-page=inicio] .ah-table,body[data-page=inicio] .ah-table tbody,body[data-page=inicio] .ah-table tr{display:block}
+  body[data-page=inicio] .ah-table tr{padding:18px 0;border-bottom:1px solid var(--line)}
+  body[data-page=inicio] .ah-table tbody :is(th,td){display:block;width:auto;padding:4px 0;border:0;text-align:left!important}
+  body[data-page=inicio] .ah-table tbody th{padding-bottom:8px}
+  html body:not([data-view=panel]) main .primary{width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Links dentro do texto: sublinhados para não se confundirem com texto comum. */
+html body:not([data-view=panel]) main a:not(.primary):not(.header-cta):not(.platform-brand-link):not([class*=button]){text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(238,242,248,.32)}
+html body:not([data-view=panel]) main a:not(.primary):hover{text-decoration-color:currentColor}
+
+/* Títulos com uma parte em outra cor: tudo na mesma cor (regra autoral). */
+html body :is(h1,h2) :is(i,span,em,b){color:inherit!important;font-style:normal;background:none!important;-webkit-text-fill-color:currentColor!important}
+
+/* Login de revenda/administrador: sem ícone redondo nem rótulo decorativo. */
+body[data-view=login] :is(.panel-icon,.account-decoration){display:none!important}
+body[data-view=login] .account-intro .page-title{font-size:clamp(30px,3.4vw,42px)}
+
+/* Segurança e consulta de modelos: avisos e quadros viram linhas. */
+html body:not([data-view=panel]) :is(.security-note,.model-note,.model-filters,.model-table-wrap,.model-help,.security-topics a,.security-bottom){
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}
+html body:not([data-view=panel]) :is(.security-note,.model-note){border-left:2px solid var(--line-strong)!important;padding:4px 0 4px 18px!important}
+html body:not([data-view=panel]) .model-filters{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;padding:20px 0!important}
+html body:not([data-view=panel]) .model-table thead :is(th,td){background:none!important;color:var(--faint);font-weight:500;font-size:13px;border-bottom:1px solid var(--line-strong)!important}
+html body:not([data-view=panel]) .model-table tbody :is(th,td){background:none!important;border-bottom:1px solid var(--line)!important}
+html body:not([data-view=panel]) .security-topics a{border-bottom:1px solid var(--line-strong)!important;padding:4px 0!important;margin-right:18px}
+html body:not([data-view=panel]) .security-highlights>div>span:first-child{display:none}
+
+/* Baixar APK: o código do Downloader segue a cor do texto (a laranja é só do app Downloader). */
+html body .download-hero-code,html body .downloader-number{color:var(--ink)!important}
+html body:not([data-view=panel]) .model-table :is(thead,tbody tr,tbody tr:nth-child(even)){background:none!important}
+html body:not([data-view=panel]) .model-table thead{color:var(--faint)}
+body[data-view=login] .panel-top{display:none!important}
