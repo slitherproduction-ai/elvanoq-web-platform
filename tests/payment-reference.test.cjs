@@ -1,0 +1,20 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const source=fs.readFileSync(__dirname+'/../dist/app.js','utf8');
+const helper=source.slice(source.indexOf(' function paymentReference('),source.indexOf(' function message('));
+test('optional reference survives retries and reload and isolates renewal periods',()=>{
+ const data=new Map();let n=0;
+ const context={crypto:{randomUUID:()=>String(++n)},sessionStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)}};
+ vm.createContext(context);vm.runInContext(helper,context);
+ const device={id:'device-a',license:{expires_at:'2026-12-09'}};
+ const ref=context.paymentReference('',device);
+ assert.equal(context.paymentReference('  receipt-123  ',device),'receipt-123');
+ assert.equal(context.paymentReference(' ',device),ref);
+ vm.runInContext(helper,context);assert.equal(context.paymentReference('',device),ref);
+ assert.notEqual(context.paymentReference('',{...device,id:'device-b'}),ref);
+ assert.notEqual(context.paymentReference('',{...device,license:{expires_at:'2027-12-09'}}),ref);
+ assert.ok(!source.includes('ref.required=true'));
+ assert.ok(source.includes('pendingPaymentReference??=paymentReference'));
+});
