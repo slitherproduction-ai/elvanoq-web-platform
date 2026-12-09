@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/observatory.css?v=541c8840b7">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://elvanoqplay.app/"}, {"@type": "ListItem", "position": 2, "name": "Adicionar lista IPTV ao dispositivo", "item": "https://elvanoqplay.app/adicionar-lista/"}]}</script>
-<link rel="stylesheet" href="/autoral.css?v=e8442ced28"><link rel="stylesheet" href="/i18n.css?v=a2a5f17ca5"><script src="/i18n-en.js?v=16c1cdb101" defer></script><script src="/i18n.js?v=8a88c24a8f" defer></script></head>
+<link rel="stylesheet" href="/autoral.css?v=e8442ced28"><link rel="stylesheet" href="/i18n.css?v=a2a5f17ca5"><script src="/i18n-en.js?v=16c1cdb101" defer></script><script src="/i18n.js?v=8a88c24a8f" defer></script><link rel="stylesheet" href="/playlist-manager.css?v=3d2ff67c93"><script src="/playlist-manager.js?v=5359a250df" defer></script></head>
 <body data-page="adicionar-lista">
   <div class="grain" aria-hidden="true"></div>
   <a class="portal-skip" href="#conteudo">Ir para o conteúdo</a>
@@ -42,25 +42,43 @@
     <button class="portal-menu" type="button" aria-controls="portal-main-nav" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button><nav id="portal-main-nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/adicionar-lista/" aria-current="page">Adicionar lista</a><a href="/compatibilidade/">Compatibilidade</a><a href="/tutoriais/">Tutoriais</a><a href="/download/">Baixar APK</a><a href="/ativacao/">Ativação</a><a href="/suporte/">Suporte</a></nav>
     <a class="header-cta" href="/revendedores/">Área do parceiro</a>
   </header>
-<main id="conteudo" class="playlist-page">
-<header class="playlist-heading"><p class="section-index">ADICIONAR LISTA</p><h1>Conecte sua lista ao aplicativo.</h1><p id="playlistIntro">Informe o aparelho e os dados da sua lista. Depois, sincronize no ELVANOQ Play.</p></header>
+<main id="conteudo" class="playlist-page manager-page">
+<header class="playlist-heading"><p class="section-index">SUAS LISTAS</p><h1>Sua TV. Sua conexão.</h1><p>Entre com a identificação do aplicativo para cadastrar ou editar a lista do aparelho.</p></header>
 <div class="playlist-workspace">
+<div>
 <form id="playlistForm" class="form-card playlist-editor">
-<section class="playlist-group" aria-labelledby="playlist-device-title"><div class="playlist-group-title"><span aria-hidden="true">01</span><div><h2 id="playlist-device-title">Identifique seu aparelho</h2><p>Use a identificação exibida no aplicativo.</p></div></div>
-<div class="form-grid"><div><label for="playlistPlatform">Plataforma</label><select id="playlistPlatform" aria-describedby="lgPlaylistInstructions"><option value="android">Android / Fire TV</option><option value="webos">TV LG</option><option value="samsung">TV Samsung</option><option value="vidaa">TV VIDAA (Hisense / Toshiba)</option><option value="titan">TV Titan OS</option><option value="whale">TV Whale OS</option><option value="ios">iPhone / iPad (Media Station X)</option><option value="roku">Roku</option></select></div>
-<div id="playlistAndroidIdentity"><label for="deviceMac">MAC do dispositivo</label><input id="deviceMac" placeholder="AA:BB:CC:DD:EE:FF" autocomplete="off" required maxlength="17"></div>
-<div id="playlistLgIdentity" hidden><label id="playlistCodeLabel" for="playlistTvCode">Código da TV</label><input id="playlistTvCode" disabled placeholder="LG-, SM-, WH-, IOS-, TT- ou ROKU-" maxlength="22" pattern="(LG|SM|IOS|TT|VD|WH)-[0-9A-Fa-f]{12}|ROKU-[A-Za-z0-9]{8}-[A-Za-z0-9]{8}" autocomplete="off" autocapitalize="characters" spellcheck="false"><p id="rokuPrefillNotice" class="field-note" role="status" aria-live="polite" hidden>Código da TV preenchido automaticamente</p></div>
-<div hidden><label id="playlistKeyLabel" for="deviceKey">Chave do dispositivo</label><input id="deviceKey" disabled type="password" autocomplete="off" maxlength="128"></div></div>
-<p id="lgPlaylistInstructions" class="field-note" hidden>Abra primeiro o aplicativo na TV e copie o código exibido.</p><p id="androidPlaylistNote" class="field-note">Inclui Android TV e Google TV. Informe somente o MAC exibido no aplicativo.</p></section>
-<section class="playlist-group" aria-labelledby="playlist-source-title"><div class="playlist-group-title"><span aria-hidden="true">02</span><div><h2 id="playlist-source-title">Adicione sua lista</h2><p>Utilize os dados fornecidos pelo seu provedor.</p></div></div>
-<div class="form-grid"><div><label for="playlistName">Nome da lista</label><input id="playlistName" placeholder="Ex.: TV da sala" required maxlength="100"></div><div><label for="playlistKind">Tipo de conexão</label><select id="playlistKind"><option value="m3u">URL M3U</option><option value="xtream">Xtream Codes</option></select></div></div>
-<div id="m3uFields"><label for="playlistUrl">URL da lista M3U</label><input id="playlistUrl" type="url" placeholder="https://seu-provedor.com/lista.m3u" required maxlength="4096"><p class="field-note">Links get.php compatíveis são reconhecidos como Xtream Codes automaticamente.</p></div>
-<div id="xtreamFields" hidden><label for="xtreamHost">Servidor Xtream</label><input id="xtreamHost" type="url" placeholder="https://seu-provedor.com"><div class="form-grid"><div><label for="xtreamUser">Usuário</label><input id="xtreamUser" autocomplete="off" maxlength="256"></div><div><label for="xtreamPassword">Senha</label><input id="xtreamPassword" type="password" autocomplete="off" maxlength="1024"></div></div></div></section>
-<div class="playlist-confirm"><label class="check-label"><input id="playlistConsent" type="checkbox" required> Tenho autorização para usar esta lista e este dispositivo. O envio substitui a lista anterior.</label><div id="playlistMessage" class="message" role="status" hidden></div><button class="primary" type="submit">Cadastrar dispositivo e salvar lista ↗</button><p class="playlist-submit-note">Nenhuma nova chave será gerada. As regras da licença são mantidas.</p></div>
+<h2>Acessar meu aparelho</h2><p class="field-note">Nesta etapa, não é necessário informar a chave.</p>
+<label for="managerIdentity">Código da TV ou MAC</label><input id="managerIdentity" required maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ROKU-…, LG-… ou AA:BB:CC:DD:EE:FF" aria-describedby="identityHelp">
+<p id="identityHelp" class="field-note">Copie a identificação completa exibida no ELVANOQ Play. Abra o aplicativo antes do primeiro acesso.</p>
+<div id="playlistMessage" class="message" role="status" hidden></div><button class="primary" type="submit">Acessar minhas listas</button>
+<p class="field-note">Use apenas aparelhos que você tem autorização para gerenciar. Não compartilhe o código.</p>
 </form>
-<aside class="playlist-help" aria-label="Orientações de conexão"><span class="playlist-help-label">COMO FUNCIONA</span><h2>Do Portal para sua tela.</h2><ol><li><strong>Abra o aplicativo</strong><p>Encontre o MAC ou código do aparelho. Nas TVs, abra o app antes de enviar a lista.</p></li><li><strong>Salve sua lista aqui</strong><p>Informe a identificação e os dados da lista do seu provedor.</p></li><li><strong>Sincronize no app</strong><p>Abra “Listas Salvas” no ELVANOQ Play para carregar o conteúdo.</p></li></ol><div class="playlist-help-links"><strong>Precisa de ajuda?</strong><a href="/tutoriais/">Tutoriais para Samsung e LG</a><a href="/compatibilidade/">Instalar no seu aparelho</a><a href="/suporte/">Falar com o suporte</a></div><p class="playlist-help-foot">Player independente. O ELVANOQ Play não fornece listas nem conteúdo.</p></aside>
+<section id="managerPanel" class="form-card playlist-editor" hidden aria-labelledby="managerTitle">
+<div class="manager-toolbar"><div><p class="section-index">APARELHO CONECTADO</p><h2 id="managerTitle"></h2></div><button id="managerLogout" type="button">Sair</button></div>
+<div id="managerNotice" class="message" role="status" hidden></div>
+<div id="savedPlaylist" class="manager-saved"></div>
+<div class="manager-actions"><button id="managerEdit" type="button" class="primary">Adicionar lista</button><button id="managerRefresh" type="button">Atualizar</button></div>
+<p class="field-note">Uma lista sincronizada por aparelho. As listas locais e o histórico do aplicativo não são alterados.</p>
+<form id="managerEditForm" hidden>
+<h3 id="managerEditTitle">Dados da lista</h3>
+<label for="managerName">Nome da lista</label><input id="managerName" required maxlength="100" placeholder="Ex.: TV da sala">
+<label id="keepConnectionLabel" class="check-label"><input id="keepConnection" type="checkbox" checked> Manter os dados de conexão salvos</label>
+<fieldset id="managerConnection"><legend>Conexão</legend>
+<label for="managerKind">Tipo de conexão</label><select id="managerKind"><option value="xtream">Host + usuário + senha</option><option value="server-code">Código do Servidor + usuário + senha</option><option value="m3u">URL M3U</option></select>
+<div id="managerHostFields"><label for="managerHost">DNS / Host</label><input id="managerHost" type="url" maxlength="2048" placeholder="https://seu-provedor.com:8080"></div>
+<div id="managerCodeFields" hidden><label for="managerCode">Código do Servidor</label><input id="managerCode" minlength="3" maxlength="32" autocomplete="off" placeholder="Código fornecido pelo provedor"></div>
+<div id="managerCredentials" class="form-grid"><div><label for="managerUser">Usuário da lista</label><input id="managerUser" maxlength="256" autocomplete="off"></div><div><label for="managerPassword">Senha da lista</label><input id="managerPassword" type="password" maxlength="1024" autocomplete="new-password"></div></div>
+<div id="managerM3uFields" hidden><label for="managerUrl">URL M3U</label><input id="managerUrl" type="url" maxlength="4096" placeholder="https://seu-provedor.com/lista.m3u"></div>
+<p class="field-note">Por privacidade, os dados atuais não são exibidos. Para trocar a conexão, informe os novos dados completos.</p>
+</fieldset>
+<label class="check-label"><input id="managerConsent" type="checkbox" required> Tenho autorização para usar esta lista e salvar as alterações neste aparelho.</label>
+<div id="managerEditMessage" class="message" role="status" hidden></div><div class="manager-actions"><button class="primary" type="submit">Salvar lista</button><button id="managerCancel" type="button">Cancelar</button></div>
+</form>
+</section>
+</div>
+<aside class="playlist-help" aria-label="Como gerenciar"><span class="playlist-help-label">NO SEU CONTROLE</span><h2>Configure aqui.<br>Assista na TV.</h2><ol><li><strong>Identifique o aparelho</strong><p>Use o código da TV ou o MAC mostrado no aplicativo.</p></li><li><strong>Gerencie a lista</strong><p>Cadastre sua conexão ou edite a lista já salva.</p></li><li><strong>Sincronize na TV</strong><p>Abra Listas Salvas no aplicativo para carregar as alterações.</p></li></ol><div class="playlist-help-links"><a href="/tutoriais/">Ver tutoriais</a><a href="/suporte/">Falar com o suporte</a></div><p class="playlist-help-foot">Player independente. O ELVANOQ Play não fornece listas nem conteúdo.</p></aside>
 </div></main>
   <footer class="portal-footer"><div class="footer-brand"><a class="brand" href="/" aria-label="ELVANOQ Play, início"><img src="/assets/ELVANOQ_wordmark_white_transparent.webp?v=ep20261204" width="1200" height="268" alt="ELVANOQ Play" loading="lazy" decoding="async"></a><p>Sua mídia. Sua experiência.</p><small>Player independente. Nenhum conteúdo incluso.</small></div><nav aria-label="Explore o Portal"><strong>EXPLORE</strong><a href="/compatibilidade/">Encontre seu dispositivo</a><a href="/adicionar-lista/">Adicionar lista</a><a href="/ativacao/">Ativar ou renovar</a><a href="/tutoriais/">Tutoriais de instalação</a><a href="/download/">Download do aplicativo</a></nav><nav aria-label="Suporte e transparência"><strong>SUPORTE E TRANSPARÊNCIA</strong><a href="/suporte/">Central de ajuda</a><a href="/seguranca/">Segurança</a><a href="/privacidade">Política de privacidade</a><a href="/legal/">Termos e documentos</a><a href="/revendedores/">Área do parceiro</a></nav><div class="footer-bottom"><span>© 2026 ELVANOQ Play</span><span>O conteúdo é de responsabilidade do seu provedor.</span><a href="#conteudo">Voltar ao início ↑</a></div></footer>
-  <script src="/config.js?v=7cd13d95dd"></script><script src="/device-filters.js?v=3d251af134" defer></script><script src="/mac-format.js?v=38ee5c79c8" defer></script><script src="/security.js?v=3bebb0d75c" defer></script><script src="/app.js?v=e97d8d7d18" defer></script><script src="/roku-format.js?v=631a6063be" defer></script><script src="/roku-prefill.js?v=b307c36698" defer></script><script src="/tv-prefill.js?v=9e82f67706" defer></script>
+  <script src="/config.js?v=7cd13d95dd"></script><script src="/security.js?v=3bebb0d75c" defer></script>
 <script src="/navigation.js?v=ee15339e7b" defer></script><script src="/portal-menu.js?v=10eaeaa0b1" defer></script><script src="/observatory.js?v=7f85d2cfda" defer></script></body>
 </html>
